@@ -86,9 +86,9 @@ preference.trial(pref_ss=100, pref_effect=seq(0.1, 2, by=0.5),
 Turner RM, et al. (2014). "Sample Size and Power When Designing
  a Randomized Trial for the Estimation of Treatment, Selection, and
  Preference Effects." \emph{Medical Decision Making}, \strong{34}:711-719.
-(\href{https://www.ncbi.nlm.nih.gov/pubmed/24695962}{PubMed})
+\doi{10.1177/0272989X14525264}
 
 Cameron B, Esserman D (2016). "Sample Size and Power for a
 Stratified Doubly Randomized Preference Design." \emph{Stat Methods Med Res}.
-(\href{https://www.ncbi.nlm.nih.gov/pubmed/27872194}{PubMed})
+\doi{10.1177/0962280216677573}
 }

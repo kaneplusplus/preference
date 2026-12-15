@@ -41,5 +41,5 @@ Walter et. al. (2011). "Optimal allocation of participants for
 the estimation of selection, preference and treatment effects in the 
 two-stage randomised trial design." \emph{Stat Med}, 
 \strong{31}(13):1307-1322.
-(\href{https://www.ncbi.nlm.nih.gov/pubmed/22362374}{PubMed})
+\doi{10.1002/sim.4486}
 }

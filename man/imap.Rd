@@ -30,11 +30,11 @@ in the documentation illustrate their use.
 McCaffery et al. (2010) "Psychosocial outcomes of three triage 
 methods for the management of borderline abnormal cervical smears: an open 
 randomised trial." \emph{BMJ}, \strong{340}:b4491.
-(\href{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2827716/}{PubMed})
+\doi{10.1136/bmj.b4491}
 
 McCaffery et al. (2011) "Determining the Impact of Informed 
 Choice: Separating Treatment Effects from the Effects of Choice and Selection
 in Randomized Trials." \emph{Med Decis Making}, \strong{31}(2):229-236.
-(\href{https://www.ncbi.nlm.nih.gov/pubmed/21041538}{PubMed})
+\doi{10.1177/0272989X10379919}
 }
 \keyword{data}

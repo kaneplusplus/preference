@@ -17,13 +17,13 @@ should be noted that the arm values must be either "choice" or "random".}
 \description{
 The variables in the formula should reference columns in the
 data parameter and should have the following characteristics.
-\itemize{
-  \item{outcome: }{Numeric values giving the outcome of interest.}
-  \item{treatment: }{Character, categorical, or integer values denoting the 
+\describe{
+  \item{outcome}{Numeric values giving the outcome of interest.}
+  \item{treatment}{Character, categorical, or integer values denoting the 
                      treatment received by an individual.}
-  \item{random: }{Logical value indicating whether the sample was from the
+  \item{random}{Logical value indicating whether the sample was from the
                   random arm (TRUE) or choice (FALSE).}
-  \item{strata: }{An optional integer value denoting which strata 
+  \item{strata}{An optional integer value denoting which strata 
         individuals belong to.}
 }
 }

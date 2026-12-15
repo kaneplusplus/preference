@@ -43,40 +43,40 @@
 #' the models using the \code{summary()} function.
 #' 
 #' Preference Trial Function Calls:
-#' \itemize{
-#'    \item{preference.trial: }{construct a \code{preferene.trial} based
+#' \describe{
+#'    \item{preference.trial}{construct a \code{preference.trial} based
 #'    on effect and sample sizes.}
-#'    \item{pt_from_power: }{construct a \code{preference.trial} based on
+#'    \item{pt_from_power}{construct a \code{preference.trial} based on
 #'    power and  effect size.}
-#'    \item{pt_from_ss: }{construct a \code{preference.trial} based on
+#'    \item{pt_from_ss}{construct a \code{preference.trial} based on
 #'    sample size}
 #' }
 #' 
 #' Analysis Function Calls
-#' \itemize{
-#' \item{preference and fit_preference: }{computes test statistic and 
-#' p-value for observed #' selection, preference, and treatment effects 
+#' \describe{
+#' \item{preference and fit_preference}{computes test statistic and 
+#' p-value for observed selection, preference, and treatment effects 
 #' using provided raw data}
-#' \item{fit_preference_summary: }{computes test statistic and p-value for 
+#' \item{fit_preference_summary}{computes test statistic and p-value for 
 #' observed selection, preference, and treatment effects using provided 
 #' summary data (mean, variance, sample size)}
 #' }
 #' 
 #' Other Function Calls
-#' \itemize{
-#' \item{treatment_effect_size: }{computes the treatment effect that can be 
+#' \describe{
+#' \item{treatment_effect_size}{computes the treatment effect that can be 
 #' detected given a specified sample size and power}
-#' \item{optimal_proportion: }{computes the optimal proportion randomized to 
+#' \item{optimal_proportion}{computes the optimal proportion randomized to 
 #' choice arm (defined for unstratified design only)}
-#' \item{effects_from_means: }{computes the treatment, selection, and 
+#' \item{effects_from_means}{computes the treatment, selection, and 
 #' preference effect sizes provided the study means in each treatment arm}
 #' }
 #' 
 #' Data Sets
-#' \itemize{
-#' \item{imap: }{summary SF36 outcome data for the two-stage randomized IMAP 
+#' \describe{
+#' \item{imap}{summary SF36 outcome data for the two-stage randomized IMAP 
 #' study}
-#' \item{imap_strat: }{summary SF36 outcome data for the two-stage randomized 
+#' \item{imap_strat}{summary SF36 outcome data for the two-stage randomized 
 #' IMAP study stratified by high vs. low STAI score}
 #' }
 #' 
@@ -93,28 +93,28 @@
 #' @references Rucker G (1989). "A two-stage trial design for testing treatment,
 #' self-selection and treatment preference effects." \emph{Stat Med}, 
 #' \strong{8}(4):477-485. 
-#' (\href{https://pubmed.ncbi.nlm.nih.gov/pubmed/2727471}{PubMed})
+#' \doi{10.1002/sim.4780080411}
 #' @references McCaffery et al. (2010) "Psychosocial outcomes of three triage 
 #' methods for the management of borderline abnormal cervical smears: an open 
 #' randomised trial." \emph{BMJ}, \strong{340}:b4491.
-#' (\href{https://pubmed.ncbi.nlm.nih.gov/pmc/articles/PMC2827716/}{PubMed})
+#' \doi{10.1136/bmj.b4491}
 #' @references Walter et. al. (2011). "Optimal allocation of participants for
 #' the estimation of selection, preference and treatment effects in the 
 #' two-stage randomised trial design." \emph{Stat Med}, 
 #' \strong{31}(13):1307-1322.
-#' (\href{https://pubmed.ncbi.nlm.nih.gov/22362374/}{PubMed})
+#' \doi{10.1002/sim.4486}
 #' @references McCaffery et al. (2011) "Determining the Impact of Informed 
 #' Choice: Separating Treatment Effects from the Effects of Choice and Selection
 #' in Randomized Trials." \emph{Med Decis Making}, \strong{31}(2):229-236.
-#' (\href{https://pubmed.ncbi.nlm.nih.gov/21041538/}{PubMed})
+#' \doi{10.1177/0272989X10379919}
 #' @references Turner RM, et al. (2014). "Sample Size and Power When Designing
 #'  a Randomized Trial for the Estimation of Treatment, Selection, and 
 #'  Preference Effects." \emph{Medical Decision Making}, \strong{34}:711-719.
-#' (\href{https://pubmed.ncbi.nlm.nih.gov/pubmed/24695962}{PubMed})
+#' \doi{10.1177/0272989X14525264}
 #' @references Cameron B, Esserman D (2016). "Sample Size and Power for a 
 #' Stratified Doubly Randomized Preference Design." 
 #' \emph{Stat Methods Med Res}.  
-#' (\href{https://pubmed.ncbi.nlm.nih.gov/pubmed/27872194}{PubMed})
+#' \doi{10.1177/0962280216677573}
 NULL
 
 #' @name imap_stratified_summary
@@ -154,11 +154,11 @@ NULL
 #' @references McCaffery et al. (2010) "Psychosocial outcomes of three triage 
 #' methods for the management of borderline abnormal cervical smears: an open 
 #' randomised trial." \emph{BMJ}, \strong{340}:b4491.
-#' (\href{https://pubmed.ncbi.nlm.nih.gov/pmc/articles/PMC2827716/}{PubMed})
+#' \doi{10.1136/bmj.b4491}
 #' @references McCaffery et al. (2011) "Determining the Impact of Informed 
 #' Choice: Separating Treatment Effects from the Effects of Choice and Selection
 #' in Randomized Trials." \emph{Med Decis Making}, \strong{31}(2):229-236.
-#' (\href{https://pubmed.ncbi.nlm.nih.gov/pubmed/21041538}{PubMed})
+#' \doi{10.1177/0272989X10379919}
 #' @keywords data
 NULL
 

@@ -1,4 +1,5 @@
 ^CRAN-RELEASE$
+^preference\.Rcheck$
 vignettes
 ^.*\.Rproj$
 ^\.Rproj\.user$

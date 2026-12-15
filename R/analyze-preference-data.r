@@ -108,7 +108,7 @@ fit_preference <- function(outcome, arm, treatment, strata, alpha=0.05) {
 # n1, n2: sample sizes
 
 #' @importFrom stats pt
-t.test2 <- function(m1, m2, s1, s2, n1, n2) {
+t_test2 <- function(m1, m2, s1, s2, n1, n2) {
   se <- sqrt( (s1/n1) + (s2/n2) )
   
   # Welch-satterthwaite df
@@ -147,7 +147,7 @@ unstrat_analyze_summary_data <- function(x1mean, x1var, m1, x2mean, x2var, m2,
   cov <- -(m1*m2/m)*(x1mean - y1mean)*(x2mean - y2mean)
   
   #Call the test2 function
-  treat_out <- t.test2(y1mean, y2mean, y1var, y2var, n1, n2)
+  treat_out <- t_test2(y1mean, y2mean, y1var, y2var, n1, n2)
   
   # Compute effect estimates 
   pref_effect <- 0.5*(m/(m1*m2))*(z1+z2)
@@ -270,11 +270,11 @@ unstrat_analyze_summary_data <- function(x1mean, x1var, m1, x2mean, x2var, m2,
 #' @references Rucker G (1989). "A two-stage trial design for testing treatment,
 #' self-selection and treatment preference effects." \emph{Stat Med}, 
 #' \strong{8}(4):477-485. 
-#' (\href{https://pubmed.ncbi.nlm.nih.gov/pubmed/2727471}{PubMed})
+#' \doi{10.1002/sim.4780080411}
 #' @references Cameron B, Esserman D (2016). "Sample Size and Power for a 
 #' Stratified Doubly Randomized Preference Design." 
 #' \emph{Stat Methods Med Res}. 
-#' (\href{https://pubmed.ncbi.nlm.nih.gov/pubmed/27872194}{PubMed})
+#' \doi{10.1177/0962280216677573}
 #' @importFrom stats pnorm
 #' @export
 fit_preference_summary <- function(x1mean, x1var, m1, x2mean, x2var, m2, y1mean,
@@ -413,13 +413,13 @@ print.preference.fit.summary <- function(x, ...) {
 #'
 #' @description The variables in the formula should reference columns in the
 #' data parameter and should have the following characteristics.
-#' \itemize{
-#'   \item{outcome: }{Numeric values giving the outcome of interest.}
-#'   \item{treatment: }{Character, categorical, or integer values denoting the 
+#' \describe{
+#'   \item{outcome}{Numeric values giving the outcome of interest.}
+#'   \item{treatment}{Character, categorical, or integer values denoting the 
 #'                      treatment received by an individual.}
-#'   \item{random: }{Logical value indicating whether the sample was from the
+#'   \item{random}{Logical value indicating whether the sample was from the
 #'                   random arm (TRUE) or choice (FALSE).}
-#'   \item{strata: }{An optional integer value denoting which strata 
+#'   \item{strata}{An optional integer value denoting which strata 
 #'         individuals belong to.}
 #' }
 #'

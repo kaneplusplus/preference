@@ -56,5 +56,5 @@ effects_from_means(mu1=1, mu2=2, mu11=1.5, mu22=2.5, phi=0.5)
 Rucker G (1989). "A two-stage trial design for testing treatment, 
 self-selection and treatment preference effects." \emph{Stat Med}, 
 \strong{8}(4):477-485. 
-(\href{https://www.ncbi.nlm.nih.gov/pubmed/2727471}{PubMed})
+\doi{10.1002/sim.4780080411}
 }

@@ -1,13 +1,25 @@
+## Resubmission
+
+This is a resubmission of an archived package (archived 2026-10-12
+because Rd "lost braces" NOTES were not corrected despite reminders).
+
+The CRAN version was 1.1.6. This submission is 1.1.7.
+
+## Changes
+
+* Replaced `\itemize` with `\describe` for named `\item{}{}` lists in
+  `preference-package.Rd` and `preference.Rd` (the archival issue).
+* Replaced PubMed/PMC hyperlinks with DOIs.
+* Renamed an internal helper that looked like an unregistered S3 method.
+* Corrected the Description field so it ends in a complete sentence.
+
 ## Test environments
-* local R installation, R 4.0.0
-* ubuntu 16.04 (on travis-ci), R 4.0.0
-* win-builder (devel)
+* local OS X, R 4.5.3
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 note
+There were no ERRORs or WARNINGs.
 
-## Citation
-
-The DOI in the CITATION is for a new JSS publication that will be registered 
-after publication on CRAN.
+The only package NOTE is the expected CRAN incoming note that this is a
+new submission of a previously archived package. A local HTML Tidy NOTE
+is an environment issue and will not appear on CRAN.

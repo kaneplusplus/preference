@@ -173,10 +173,10 @@ cind <- function(i, vec_len) {
 #' @references Turner RM, et al. (2014). "Sample Size and Power When Designing
 #'  a Randomized Trial for the Estimation of Treatment, Selection, and
 #'  Preference Effects." \emph{Medical Decision Making}, \strong{34}:711-719.
-#' (\href{https://pubmed.ncbi.nlm.nih.gov/24695962/}{PubMed})
+#' \doi{10.1177/0272989X14525264}
 #' @references Cameron B, Esserman D (2016). "Sample Size and Power for a
 #' Stratified Doubly Randomized Preference Design." \emph{Stat Methods Med Res}.
-#' (\href{https://pubmed.ncbi.nlm.nih.gov/pubmed/27872194}{PubMed})
+#' \doi{10.1177/0962280216677573}
 #' @export
 preference.trial <- function(pref_ss, pref_effect, selection_ss, 
   selection_effect, treatment_ss, treatment_effect, sigma2, 
