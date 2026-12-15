@@ -12,3 +12,4 @@ vignettes
 ^appveyor\.yml$
 ^codecov\.yml$
 ^vignettes$
+^CRAN-SUBMISSION$
