@@ -386,8 +386,8 @@ fit_preference_summary <- function(x1mean, x1var, m1, x2mean, x2var, m2, y1mean,
 
 #' @export
 summary.preference.fit <- function(object, ...) {
-  ret <- list(alpha=pf$alpha)
-  pf <- pf$overall_statistics
+  ret <- list(alpha=object$alpha)
+  pf <- object$overall_statistics
   retm <- matrix(c(
     pf$overall_treat_effect, pf$overall_pref_effect, pf$overall_sel_effect,
     pf$overall_treat_SE, pf$overall_pref_SE, pf$overall_sel_SE,
