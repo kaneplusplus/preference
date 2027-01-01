@@ -161,7 +161,7 @@ overall_sample_size_pois <- function(power, phi, lambda11, lambda22, lambda1,
   
   pref_terms <- unlist(sapply(1:nstrata, function (i) 
     phi[i]*lambda11[i]+(1-phi[i])*lambda22[i]+
-      (phi[i]^2*d1[i]+(1-phi[i])^2*d2[i])^2/(phi[i]*(1-phi[i]))+
+      (phi[i]^2*d1[i]-(1-phi[i])^2*d2[i])^2/(phi[i]*(1-phi[i]))+
       2*(theta/(1-theta))*(phi[i]^2*lambda1[i]+
                              (1-phi[i])^2*lambda2[i])))
 
@@ -321,7 +321,7 @@ pwr_overall_pois<-function(N, phi, lambda11, lambda22, lambda1, lambda2,
   
   pref_terms<-unlist(sapply(1:nstrata, function (i) 
     phi[i]*lambda11[i]+(1-phi[i])*lambda22[i]+
-      (phi[i]^2*d1[i]+(1-phi[i])^2*d2[i])^2/(phi[i]*(1-phi[i]))+
+      (phi[i]^2*d1[i]-(1-phi[i])^2*d2[i])^2/(phi[i]*(1-phi[i]))+
       2*(theta/(1-theta))*(phi[i]^2*lambda1[i]+
                              (1-phi[i])^2*lambda2[i])))
   
