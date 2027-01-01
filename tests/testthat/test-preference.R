@@ -268,3 +268,58 @@ test_that("preference stratified and unstratified aren't the same", {
     all(strat_pref$overall_statistics == unstrat_pref$overall_statistics))
 
 })
+
+test_that("summary() works on a fitted object", {
+  outcome <- c(10, 8, 6, 10, 5, 8, 7, 6, 10, 12, 11, 6, 8, 10, 5, 7, 9,
+               12, 6, 8, 9, 10, 7, 8, 11)
+  arm <- c(rep("choice", 13), rep("random", 12))
+  treatment <- c(rep(1, 5), rep(2, 8), rep(1, 6), rep(2, 6))
+  fit <- fit_preference(outcome, arm, treatment, alpha = 0.1)
+  s <- summary(fit)
+  expect_is(s, "preference.fit.summary")
+  expect_equal(s$alpha, 0.1)
+  expect_equal(unname(s$overall_effects[, 1]),
+               c(fit$overall_statistics$overall_treat_effect,
+                 fit$overall_statistics$overall_pref_effect,
+                 fit$overall_statistics$overall_sel_effect))
+  expect_output(print(s), "Preference")
+})
+
+test_that("preference and selection calculations mirror each other", {
+  # With phi = 0.5 and p2 = 0.5, reversing the sign of p22 - p2 swaps the
+  # preference and selection effects and leaves everything else unchanged.
+  up <- overall_sample_size_bin(power = 0.8, phi = 0.5, p11 = 0.9, p22 = 0.7,
+                                p1 = 0.6, p2 = 0.5)
+  down <- overall_sample_size_bin(power = 0.8, phi = 0.5, p11 = 0.9,
+                                  p22 = 0.3, p1 = 0.6, p2 = 0.5)
+  expect_equal(up$preference, down$selection)
+  expect_equal(up$selection, down$preference)
+
+  up <- overall_power_binom(N = 300, phi = 0.5, p11 = 0.9, p22 = 0.7,
+                            p1 = 0.6, p2 = 0.5)
+  down <- overall_power_binom(N = 300, phi = 0.5, p11 = 0.9, p22 = 0.3,
+                              p1 = 0.6, p2 = 0.5)
+  expect_equal(up$pref_power, down$sel_power)
+  expect_equal(up$sel_power, down$pref_power)
+})
+
+test_that("Poisson preference sample size uses the preference variance", {
+  phi <- 0.5
+  l11 <- 5
+  l22 <- 2.5
+  l1 <- 3
+  l2 <- 3.2
+  v <- phi * l11 + (1 - phi) * l22 +
+    (phi^2 * (l11 - l1) - (1 - phi)^2 * (l22 - l2))^2 / (phi * (1 - phi)) +
+    2 * (phi^2 * l1 + (1 - phi)^2 * l2)
+  effect <- (phi * (l11 - l1) + (1 - phi) * (l22 - l2)) / (2 * phi * (1 - phi))
+  n <- (qnorm(0.975) + qnorm(0.8))^2 * v / (phi^2 * (1 - phi)^2) /
+    (2 * effect^2)
+  ss <- overall_sample_size_pois(power = 0.8, phi = phi, lambda11 = l11,
+                                 lambda22 = l22, lambda1 = l1, lambda2 = l2)
+  expect_equal(ss$preference, ceiling(n))
+  pw <- pwr_overall_pois(N = ss$preference, phi = phi,
+                        lambda11 = l11, lambda22 = l22,
+                        lambda1 = l1, lambda2 = l2)
+  expect_equal(pw$pref_power, 0.8, tolerance = 0.01)
+})

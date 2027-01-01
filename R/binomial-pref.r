@@ -102,7 +102,7 @@ overall_sample_size_bin <- function(power, phi, p11, p22, p1, p2,
                                                                p1[i],p22[i],p2[i])))
   pref_terms <- unlist(sapply(1:nstrata, function (i) 
     phi[i]*p11[i]*(1-p11[i])+(1-phi[i])*p22[i]*(1-p22[i])+
-      (phi[i]^2*d1[i]+(1-phi[i])^2*d2[i])^2/(phi[i]*(1-phi[i]))+
+      (phi[i]^2*d1[i]-(1-phi[i])^2*d2[i])^2/(phi[i]*(1-phi[i]))+
       2*(theta/(1-theta))*(phi[i]^2*p1[i]*(1-p1[i])+
                              (1-phi[i])^2*p2[i]*(1-p2[i]))))
   
@@ -212,7 +212,7 @@ overall_power_binom<-function(N, phi, p11, p22, p1, p2, alpha=0.05, theta=0.5,
 
   pref_terms=unlist(sapply(1:nstrata, function (i) 
     phi[i]*p11[i]*(1-p11[i])+(1-phi[i])*p22[i]*(1-p22[i])+
-      (phi[i]^2*d1[i]+(1-phi[i])^2*d2[i])^2/(phi[i]*(1-phi[i]))+
+      (phi[i]^2*d1[i]-(1-phi[i])^2*d2[i])^2/(phi[i]*(1-phi[i]))+
       2*(theta/(1-theta))*(phi[i]^2*p1[i]*(1-p1[i])+
                              (1-phi[i])^2*p2[i]*(1-p2[i]))))
   
